@@ -153,6 +153,20 @@ Open http://localhost:5173 in your browser.
 
 ---
 
+## Deploying to Render (PostgreSQL + Backend + Frontend)
+
+This repository includes a [render.yaml](render.yaml) Blueprint and automatic Render `DATABASE_URL` normalization (`postgres://` → `postgresql+psycopg2://`).
+
+1. Go to [Render Dashboard](https://dashboard.render.com/) → **New +** → **Blueprint**.
+2. Connect your GitHub repository (`code-silver01/Assignment1`).
+3. Render will automatically provision:
+   - **PostgreSQL (`techops-db`)**
+   - **FastAPI Web Service (`techops-api`)** — automatically runs `python db/init_db.py --if-empty` on first boot to apply `db/schema.sql` and `db/seed.sql`
+   - **React Static Site (`techops-web`)** — configured with SPA routing (`/* → /index.html`)
+4. When prompted for `VITE_API_BASE_URL` on `techops-web`, paste your `techops-api` Render URL (e.g. `https://techops-api.onrender.com`) and trigger a redeploy of `techops-web` if needed.
+
+---
+
 ## Running Automated Tests
 
 ```bash
