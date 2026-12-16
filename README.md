@@ -210,4 +210,19 @@ backend/.venv/Scripts/python -m pytest tests/test_api.py -v
 
 ## Screenshots
 
-UI screenshots demonstrating the Dashboard, IT Asset List, IT Asset Detail, Subscription List, and Subscription Detail pages are included in `/screenshots`.
+UI screenshots demonstrating the mandatory pages with the Warm Stone & Terracotta theme:
+
+### Technology Management Dashboard
+![Technology Management Dashboard](screenshots/01-dashboard.png)
+
+### IT Asset List Page
+![IT Asset List Page](screenshots/02-assets-list.png)
+
+### IT Asset Detail Page
+![IT Asset Detail Page](screenshots/03-asset-detail.png)
+
+### Software Subscription List Page
+![Software Subscription List Page](screenshots/04-subscriptions-list.png)
+
+### Software Subscription Detail Page
+![Software Subscription Detail Page](screenshots/05-subscription-detail.png)
