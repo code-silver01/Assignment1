@@ -1,0 +1,206 @@
+# TechOps Hub — Internal Technology Management Platform
+
+An internal technology management platform built with **React + TypeScript**, **FastAPI (Python)**, and **PostgreSQL** to manage employees, company-owned IT assets, asset assignments, and recurring software/cloud subscriptions in Indian Rupees (INR) with Indian Standard Time (IST) date calculations.
+
+---
+
+## Features Implemented
+
+### 1. Employee Management
+- Create and update employees with unique `employee_id` and `email` validation.
+- Filter employees by `department`, `employment_status` (`Active` / `Inactive`), and search by name, ID, or email.
+- Enforces business rule: **only `Active` employees can receive new IT asset assignments**.
+
+### 2. IT Asset Management
+- Centralized inventory for `Laptop`, `Desktop`, `Mobile Phone`, `Monitor`, `Networking Equipment`, `Accessories`, and `Other`.
+- Newly registered assets default to `Available`.
+- Validation: unique Asset ID (`asset_code`), `purchase_price > 0`, and `warranty_expiry_date >= purchase_date`.
+- **Asset Assignment Lifecycle**:
+  - Assigning an `Available` asset to an `Active` employee automatically sets status to `Assigned`.
+  - Unassigning an asset automatically resets status to `Available`.
+  - Assets marked `Under Maintenance` or `Retired` cannot be assigned.
+  - Prevents simultaneous assignment to multiple employees.
+- Filter by category, status, and assigned employee; sort by purchase price or purchase date; search by asset name, Asset ID, or serial number.
+- Dedicated Asset Detail page with full edit capabilities, assignment controls, and assignment history audit trail.
+
+### 3. Software Subscription Management
+- Manage recurring SaaS, AI, security, developer tools, and cloud infrastructure subscriptions.
+- Supports `Monthly`, `Quarterly`, `Half-Yearly`, and `Yearly` billing cycles, plus `Active`, `Expired`, and `Cancelled` statuses.
+- Validation: `subscription_cost > 0`, `total_licenses > 0`, `used_licenses <= total_licenses`, and `next_renewal_date >= subscription_start_date`.
+- **Calendar-Based Renewal**: Renewing an active subscription advances `next_renewal_date` by exact calendar months (`+1`, `+3`, `+6`, or `+12` months with end-of-month clamping) and records renewal history.
+
+### 4. Expense Calculation & Business Logic (INR / IST)
+- **Monthly Equivalent Cost**: Monthly = `cost`, Quarterly = `cost / 3`, Half-Yearly = `cost / 6`, Yearly = `cost / 12`.
+- **Annual Equivalent Cost**: Monthly = `cost × 12`, Quarterly = `cost × 4`, Half-Yearly = `cost × 2`, Yearly = `cost`.
+- Cancelled and Expired subscriptions are excluded from recurring expense totals.
+- **License Utilization**: `(used_licenses / total_licenses) × 100`, highlighting subscriptions below **50%** utilization.
+- **Estimated Monthly Unused License Cost**: `Monthly Equivalent Cost × (Unused Licenses / Purchased Licenses)`.
+- All 30-day renewal and warranty expiry windows are evaluated in **Indian Standard Time (`Asia/Kolkata`)**.
+
+### 5. Technology Management Dashboard
+- 12 live KPI summary cards backed by database queries.
+- Interactive charts (Monthly Subscription Expenses by Category, IT Assets by Status, and Software License Utilization bars).
+- Upcoming Subscription Renewals (next 30 days) with quick one-click Renew, and Warranty Expiries (next 30 days, non-retired assets).
+
+### Bonus Features Included
+- **Audit History Tables**: `asset_assignment_history` and `subscription_renewal_history`.
+- **CSV Export**: Export IT assets and software subscriptions directly from list pages.
+- **Swagger / OpenAPI Docs**: Available automatically at `/docs` and `/redoc`.
+- **Automated API & Unit Tests**: `pytest` suite in `/tests`.
+- **Docker & Docker Compose**: One-command setup for PostgreSQL, FastAPI, and React/Nginx.
+
+---
+
+## Technology Stack
+
+- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, React Router, Recharts, Lucide Icons
+- **Backend**: Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2, Uvicorn
+- **Database**: PostgreSQL 16 (with `db/schema.sql` & `db/seed.sql`)
+- **Testing**: Pytest + FastAPI TestClient + HTTPX
+
+---
+
+## Project Structure
+
+```text
+Assignment1/
+├── backend/
+│   ├── app/
+│   │   ├── routers/         # employees.py, assets.py, subscriptions.py, dashboard.py
+│   │   ├── services/        # business_logic.py (INR math, IST dates, calendar renewals)
+│   │   ├── config.py
+│   │   ├── database.py
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   └── schemas.py
+│   ├── Dockerfile
+│   └── requirements.txt
+├── db/
+│   ├── schema.sql           # PostgreSQL DDL with constraints & indexes
+│   └── seed.sql             # Fictional sample data (7 employees, 12 assets, 10 subscriptions)
+├── frontend/
+│   ├── src/
+│   │   ├── api/             # Typed REST client
+│   │   ├── components/      # Layout, StatusBadge, Toast
+│   │   ├── pages/           # Dashboard, Employees, Assets, Subscriptions
+│   │   ├── types/
+│   │   └── utils/           # INR formatting, dates, CSV export
+│   ├── Dockerfile
+│   └── package.json
+├── screenshots/             # UI screenshots
+├── tests/
+│   └── test_api.py          # Unit & integration tests
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+└── README.md
+```
+
+---
+
+## Prerequisites
+
+- **Option A (Docker — Recommended)**: Docker & Docker Compose
+- **Option B (Local Manual Setup)**:
+  - Python 3.12+
+  - Node.js 20+ & npm
+  - PostgreSQL 15+
+
+---
+
+## Quick Start with Docker Compose
+
+1. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+2. Start PostgreSQL (auto-initialized with `db/schema.sql` and `db/seed.sql`), Backend, and Frontend:
+   ```bash
+   docker compose up --build
+   ```
+3. Access the application:
+   - **Frontend UI**: http://localhost:3000
+   - **Backend API & Swagger Docs**: http://localhost:8000/docs
+
+---
+
+## Manual Local Setup Instructions
+
+### 1. Database Creation & Sample Data (PostgreSQL)
+Create a PostgreSQL database and user matching `.env.example`, then run:
+```bash
+psql -U techops -d techops_db -f db/schema.sql
+psql -U techops -d techops_db -f db/seed.sql
+```
+
+### 2. Environment Variables
+Create `.env` in the project root from `.env.example`:
+```env
+DATABASE_URL=postgresql+psycopg2://techops:techops_password@localhost:5432/techops_db
+CORS_ORIGINS=http://localhost:5173,http://localhost:3000
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+### 3. Backend Setup
+```bash
+cd backend
+python -m venv .venv
+# Windows: .venv\Scripts\activate | macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### 4. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open http://localhost:5173 in your browser.
+
+---
+
+## Running Automated Tests
+
+```bash
+backend/.venv/Scripts/python -m pytest tests/test_api.py -v
+```
+
+---
+
+## API Endpoint Documentation
+
+| Module | Method | Endpoint | Description |
+| :--- | :--- | :--- | :--- |
+| Health | `GET` | `/health` | Service health check |
+| Employees | `POST` | `/employees` | Create a new employee |
+| Employees | `GET` | `/employees` | List employees (`?department=&status=&search=`) |
+| Employees | `GET` | `/employees/{id}` | Get employee by ID |
+| Employees | `PATCH` | `/employees/{id}` | Update employee details |
+| IT Assets | `POST` | `/assets` | Register a new IT asset (`Available` by default) |
+| IT Assets | `GET` | `/assets` | List assets (`?category=&status=&assigned_employee_id=&search=&sort_by=&sort_order=`) |
+| IT Assets | `GET` | `/assets/{id}` | Get asset details & assignment history |
+| IT Assets | `PATCH` | `/assets/{id}` | Update asset details, status, or notes |
+| IT Assets | `POST` | `/assets/{id}/assign` | Assign an `Available` asset to an `Active` employee |
+| IT Assets | `POST` | `/assets/{id}/unassign` | Unassign asset and reset status to `Available` |
+| Subscriptions | `POST` | `/subscriptions` | Create a new software subscription |
+| Subscriptions | `GET` | `/subscriptions` | List subscriptions (`?category=&status=&billing_cycle=&search=`) |
+| Subscriptions | `GET` | `/subscriptions/{id}` | Get subscription details & renewal history |
+| Subscriptions | `PATCH` | `/subscriptions/{id}` | Update subscription details, licenses, or status |
+| Subscriptions | `POST` | `/subscriptions/{id}/renew` | Renew an active subscription using calendar months |
+| Dashboard | `GET` | `/dashboard/summary` | Consolidated KPI metrics (INR / IST) |
+| Dashboard | `GET` | `/dashboard/expenses` | Breakdowns by category, provider, status, and license utilization |
+| Dashboard | `GET` | `/dashboard/upcoming-renewals` | Subscriptions renewing & warranties expiring within 30 days (IST) |
+
+---
+
+## Database Design Decisions
+
+- **Core Tables**: `employees`, `assets`, and `subscriptions` follow the exact schema specification with `NUMERIC(12, 2)` for all monetary columns, `CHECK` constraints for valid enums and numeric bounds, `UNIQUE` constraints on `employee_id`, `email`, and `asset_code`, and indexes on frequently filtered columns.
+- **Audit Tables**: Added `asset_assignment_history` and `subscription_renewal_history` with foreign keys to preserve a full operational audit trail for assignments and renewals.
+
+---
+
+## Screenshots
+
+UI screenshots demonstrating the Dashboard, IT Asset List, IT Asset Detail, Subscription List, and Subscription Detail pages are included in `/screenshots`.
