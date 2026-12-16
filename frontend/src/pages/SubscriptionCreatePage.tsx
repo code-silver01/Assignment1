@@ -268,7 +268,7 @@ export const SubscriptionCreatePage: React.FC = () => {
             type="checkbox"
             checked={form.auto_renewal}
             onChange={(e) => setForm({ ...form, auto_renewal: e.target.checked })}
-            className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            className="h-4 w-4 rounded border-slate-300 text-orange-600 focus:ring-orange-500"
           />
           <label htmlFor="auto-renewal" className="text-sm text-slate-700">
             Auto-Renewal Enabled (informational)
@@ -295,7 +295,7 @@ export const SubscriptionCreatePage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="rounded-lg bg-orange-600 px-5 py-2 text-sm font-medium text-white hover:bg-orange-700 disabled:opacity-50"
           >
             {submitting ? "Saving..." : "Create Subscription"}
           </button>

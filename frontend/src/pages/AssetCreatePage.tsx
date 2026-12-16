@@ -97,7 +97,7 @@ export const AssetCreatePage: React.FC = () => {
               value={form.asset_code}
               onChange={(e) => setForm({ ...form, asset_code: e.target.value })}
               placeholder="AST-2015"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
@@ -108,7 +108,7 @@ export const AssetCreatePage: React.FC = () => {
               value={form.asset_name}
               onChange={(e) => setForm({ ...form, asset_name: e.target.value })}
               placeholder="MacBook Pro 14 M3"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
@@ -116,7 +116,7 @@ export const AssetCreatePage: React.FC = () => {
             <select
               value={form.asset_category}
               onChange={(e) => setForm({ ...form, asset_category: e.target.value as AssetCategory })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
             >
               {ASSET_CATEGORIES.map((c) => (
                 <option key={c} value={c}>
@@ -133,7 +133,7 @@ export const AssetCreatePage: React.FC = () => {
               value={form.brand}
               onChange={(e) => setForm({ ...form, brand: e.target.value })}
               placeholder="Apple"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
@@ -144,7 +144,7 @@ export const AssetCreatePage: React.FC = () => {
               value={form.model}
               onChange={(e) => setForm({ ...form, model: e.target.value })}
               placeholder="MacBook Pro 14"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
@@ -155,7 +155,7 @@ export const AssetCreatePage: React.FC = () => {
               value={form.serial_number}
               onChange={(e) => setForm({ ...form, serial_number: e.target.value })}
               placeholder="SN-APPL-12345"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
@@ -170,7 +170,7 @@ export const AssetCreatePage: React.FC = () => {
               value={form.purchase_price}
               onChange={(e) => setForm({ ...form, purchase_price: e.target.value })}
               placeholder="165000"
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
@@ -180,7 +180,7 @@ export const AssetCreatePage: React.FC = () => {
               required
               value={form.purchase_date}
               onChange={(e) => setForm({ ...form, purchase_date: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
           <div>
@@ -192,7 +192,7 @@ export const AssetCreatePage: React.FC = () => {
               required
               value={form.warranty_expiry_date}
               onChange={(e) => setForm({ ...form, warranty_expiry_date: e.target.value })}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
             />
           </div>
         </div>
@@ -204,7 +204,7 @@ export const AssetCreatePage: React.FC = () => {
             value={form.notes}
             onChange={(e) => setForm({ ...form, notes: e.target.value })}
             placeholder="Optional configuration details, accessories included, etc."
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
           />
         </div>
 
@@ -218,7 +218,7 @@ export const AssetCreatePage: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="rounded-lg bg-orange-600 px-5 py-2 text-sm font-medium text-white hover:bg-orange-700 disabled:opacity-50"
           >
             {submitting ? "Registering..." : "Register Asset"}
           </button>

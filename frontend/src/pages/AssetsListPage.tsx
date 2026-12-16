@@ -132,7 +132,7 @@ export const AssetsListPage: React.FC = () => {
           </button>
           <Link
             to="/assets/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 shadow-sm"
+            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-orange-700 shadow-sm"
           >
             <Plus className="h-4 w-4" />
             Register Asset
@@ -150,13 +150,13 @@ export const AssetsListPage: React.FC = () => {
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && fetchAssets()}
             placeholder="Search name, Asset ID, or serial..."
-            className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
           />
         </div>
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
         >
           <option value="">All Categories</option>
           {ASSET_CATEGORIES.map((c) => (
@@ -168,7 +168,7 @@ export const AssetsListPage: React.FC = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
         >
           <option value="">All Statuses</option>
           {ASSET_STATUSES.map((s) => (
@@ -180,7 +180,7 @@ export const AssetsListPage: React.FC = () => {
         <select
           value={employeeFilter}
           onChange={(e) => setEmployeeFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
         >
           <option value="">All Employees</option>
           {employees.map((emp) => (
@@ -200,7 +200,7 @@ export const AssetsListPage: React.FC = () => {
               setSortBy(field);
               setSortOrder(ord);
             }}
-            className="flex-1 rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+            className="flex-1 rounded-lg border border-slate-300 px-2.5 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
           >
             <option value="created_at:desc">Newest First</option>
             <option value="purchase_price:desc">Price: High → Low</option>
@@ -249,14 +249,14 @@ export const AssetsListPage: React.FC = () => {
                 {assets.map((asset) => (
                   <tr key={asset.id} className="hover:bg-slate-50/80">
                     <td className="px-4 py-3 font-mono text-xs font-medium text-slate-700">
-                      <Link to={`/assets/${asset.id}`} className="hover:text-indigo-600">
+                      <Link to={`/assets/${asset.id}`} className="hover:text-orange-600">
                         {asset.asset_code}
                       </Link>
                     </td>
                     <td className="px-4 py-3">
                       <Link
                         to={`/assets/${asset.id}`}
-                        className="font-medium text-slate-900 hover:text-indigo-600"
+                        className="font-medium text-slate-900 hover:text-orange-600"
                       >
                         {asset.asset_name}
                       </Link>
@@ -295,7 +295,7 @@ export const AssetsListPage: React.FC = () => {
                               activeEmployees[0] ? String(activeEmployees[0].id) : ""
                             );
                           }}
-                          className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100"
+                          className="inline-flex items-center gap-1 rounded-md bg-orange-50 px-2.5 py-1 text-xs font-medium text-orange-700 hover:bg-orange-100"
                         >
                           <UserPlus className="h-3.5 w-3.5" />
                           Assign
@@ -344,7 +344,7 @@ export const AssetsListPage: React.FC = () => {
                   required
                   value={selectedEmployeeId}
                   onChange={(e) => setSelectedEmployeeId(e.target.value)}
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
                 >
                   <option value="">Select employee...</option>
                   {activeEmployees.map((emp) => (
@@ -365,7 +365,7 @@ export const AssetsListPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={assigning || !selectedEmployeeId}
-                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                  className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700 disabled:opacity-50"
                 >
                   {assigning ? "Assigning..." : "Confirm Assignment"}
                 </button>

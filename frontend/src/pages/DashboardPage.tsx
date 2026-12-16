@@ -33,14 +33,14 @@ import { StatusBadge } from "../components/StatusBadge";
 import { useToast } from "../components/Toast";
 
 const CHART_COLORS = [
-  "#4f46e5",
-  "#0ea5e9",
-  "#10b981",
-  "#f59e0b",
-  "#ec4899",
-  "#8b5cf6",
-  "#14b8a6",
-  "#64748b",
+  "#ea580c",
+  "#0d9488",
+  "#d97706",
+  "#78716c",
+  "#c2410c",
+  "#0284c7",
+  "#65a30d",
+  "#a8a29e",
 ];
 
 export const DashboardPage: React.FC = () => {
@@ -121,7 +121,7 @@ export const DashboardPage: React.FC = () => {
       label: "Total IT Assets",
       value: summary.total_it_assets,
       icon: Laptop,
-      accent: "text-indigo-600 bg-indigo-50",
+      accent: "text-orange-600 bg-orange-50",
     },
     {
       label: "Assigned Assets",
@@ -151,7 +151,7 @@ export const DashboardPage: React.FC = () => {
       label: "Active Subscriptions",
       value: summary.active_software_subscriptions,
       icon: CreditCard,
-      accent: "text-indigo-600 bg-indigo-50",
+      accent: "text-orange-600 bg-orange-50",
     },
     {
       label: "Est. Monthly SaaS Spend",
@@ -276,7 +276,7 @@ export const DashboardPage: React.FC = () => {
                   <Tooltip
                     formatter={(value: number) => [formatINR(value), "Monthly Equivalent"]}
                   />
-                  <Bar dataKey="monthlySpend" fill="#4f46e5" radius={[6, 6, 0, 0]} isAnimationActive={false} />
+                  <Bar dataKey="monthlySpend" fill="#ea580c" radius={[6, 6, 0, 0]} isAnimationActive={false} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -332,7 +332,7 @@ export const DashboardPage: React.FC = () => {
           </div>
           <Link
             to="/subscriptions"
-            className="text-xs font-medium text-indigo-600 hover:text-indigo-700"
+            className="text-xs font-medium text-orange-600 hover:text-orange-700"
           >
             View all subscriptions →
           </Link>
@@ -356,7 +356,7 @@ export const DashboardPage: React.FC = () => {
                   <div className="flex items-center justify-between text-sm">
                     <Link
                       to={`/subscriptions/${item.id}`}
-                      className="font-semibold text-slate-900 hover:text-indigo-600"
+                      className="font-semibold text-slate-900 hover:text-orange-600"
                     >
                       {item.subscription_name}
                     </Link>
@@ -373,7 +373,7 @@ export const DashboardPage: React.FC = () => {
                   <div className="mt-2 h-2 w-full rounded-full bg-slate-200 overflow-hidden">
                     <div
                       className={`h-full rounded-full ${
-                        item.is_underutilized ? "bg-amber-500" : "bg-indigo-600"
+                        item.is_underutilized ? "bg-amber-500" : "bg-orange-600"
                       }`}
                       style={{ width: `${Math.min(100, pct)}%` }}
                     />
@@ -427,7 +427,7 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-2.5 pr-3">
                         <Link
                           to={`/subscriptions/${sub.id}`}
-                          className="font-medium text-slate-900 hover:text-indigo-600"
+                          className="font-medium text-slate-900 hover:text-orange-600"
                         >
                           {sub.subscription_name}
                         </Link>
@@ -445,7 +445,7 @@ export const DashboardPage: React.FC = () => {
                         <button
                           onClick={() => handleQuickRenew(sub.id, sub.subscription_name)}
                           disabled={renewingId === sub.id}
-                          className="rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
+                          className="rounded-md bg-orange-50 px-2.5 py-1 text-xs font-medium text-orange-700 hover:bg-orange-100 disabled:opacity-50"
                         >
                           {renewingId === sub.id ? "Renewing..." : "Renew"}
                         </button>
@@ -491,7 +491,7 @@ export const DashboardPage: React.FC = () => {
                       <td className="py-2.5 pr-3">
                         <Link
                           to={`/assets/${asset.id}`}
-                          className="font-medium text-slate-900 hover:text-indigo-600"
+                          className="font-medium text-slate-900 hover:text-orange-600"
                         >
                           {asset.asset_name}
                         </Link>

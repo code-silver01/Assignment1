@@ -140,7 +140,7 @@ export const SubscriptionDetailPage: React.FC = () => {
     return (
       <div className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-rose-900">
         <p className="font-semibold">{error || "Subscription not found"}</p>
-        <Link to="/subscriptions" className="mt-3 inline-block text-sm text-indigo-600 underline">
+        <Link to="/subscriptions" className="mt-3 inline-block text-sm text-orange-600 underline">
           Back to Subscriptions
         </Link>
       </div>
@@ -378,7 +378,7 @@ export const SubscriptionDetailPage: React.FC = () => {
               type="checkbox"
               checked={form.auto_renewal}
               onChange={(e) => setForm({ ...form, auto_renewal: e.target.checked })}
-              className="h-4 w-4 rounded border-slate-300 text-indigo-600"
+              className="h-4 w-4 rounded border-slate-300 text-orange-600"
             />
             <label htmlFor="detail-auto-renewal" className="text-sm text-slate-700">
               Auto-Renewal Enabled
@@ -401,7 +401,7 @@ export const SubscriptionDetailPage: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700 disabled:opacity-50"
             >
               <Save className="h-4 w-4" />
               {saving ? "Saving..." : "Save Changes"}

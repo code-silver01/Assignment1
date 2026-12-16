@@ -141,7 +141,7 @@ export const AssetDetailPage: React.FC = () => {
     return (
       <div className="rounded-xl border border-rose-200 bg-rose-50 p-6 text-rose-900">
         <p className="font-semibold">{error || "Asset not found"}</p>
-        <Link to="/assets" className="mt-3 inline-block text-sm text-indigo-600 underline">
+        <Link to="/assets" className="mt-3 inline-block text-sm text-orange-600 underline">
           Back to IT Assets
         </Link>
       </div>
@@ -319,7 +319,7 @@ export const AssetDetailPage: React.FC = () => {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700 disabled:opacity-50"
             >
               <Save className="h-4 w-4" />
               {saving ? "Saving..." : "Save Changes"}
@@ -370,7 +370,7 @@ export const AssetDetailPage: React.FC = () => {
                 <button
                   onClick={handleAssign}
                   disabled={assigning || !assignEmpId}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700 disabled:opacity-50"
                 >
                   <UserPlus className="h-4 w-4" />
                   {assigning ? "Assigning..." : "Assign to Employee"}
@@ -391,7 +391,7 @@ export const AssetDetailPage: React.FC = () => {
             ) : (
               <ul className="space-y-3">
                 {asset.assignment_history.map((item) => (
-                  <li key={item.id} className="text-xs border-l-2 border-indigo-200 pl-3">
+                  <li key={item.id} className="text-xs border-l-2 border-orange-200 pl-3">
                     <div className="font-medium text-slate-900">
                       {item.action} {item.employee_name ? `— ${item.employee_name}` : ""}
                     </div>

@@ -21,14 +21,14 @@ export const Layout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navContent = (
-    <div className="flex h-full flex-col bg-slate-900 text-slate-100">
-      <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-800">
-        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white">
+    <div className="flex h-full flex-col bg-stone-100 border-r border-stone-200 text-stone-900">
+      <div className="flex items-center gap-3 px-6 py-5 border-b border-stone-200">
+        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-orange-600 text-white shadow-sm">
           <Cpu className="h-5 w-5" />
         </div>
         <div>
-          <div className="text-sm font-bold tracking-tight text-white">TechOps Hub</div>
-          <div className="text-[11px] text-slate-400">IT & SaaS Governance</div>
+          <div className="text-sm font-bold tracking-tight text-stone-900">TechOps Hub</div>
+          <div className="text-[11px] text-stone-500">IT & SaaS Governance</div>
         </div>
       </div>
 
@@ -42,8 +42,8 @@ export const Layout: React.FC = () => {
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-indigo-600 text-white shadow-sm"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  ? "bg-orange-600 text-white shadow-sm"
+                  : "text-stone-600 hover:bg-stone-200/70 hover:text-stone-900"
               }`
             }
           >
@@ -53,7 +53,7 @@ export const Layout: React.FC = () => {
         ))}
       </nav>
 
-      <div className="border-t border-slate-800 px-5 py-4 text-xs text-slate-400">
+      <div className="border-t border-stone-200 px-5 py-4 text-xs text-stone-500">
         <div>Currency: INR (₹)</div>
         <div>Timezone: IST (UTC+5:30)</div>
       </div>
@@ -61,7 +61,7 @@ export const Layout: React.FC = () => {
   );
 
   return (
-    <div className="min-h-screen flex bg-slate-50">
+    <div className="min-h-screen flex bg-stone-50">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block lg:w-64 lg:shrink-0">{navContent}</aside>
 
@@ -69,7 +69,7 @@ export const Layout: React.FC = () => {
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/60"
+            className="fixed inset-0 bg-stone-900/50"
             onClick={() => setMobileOpen(false)}
           />
           <div className="relative z-50 w-64 max-w-xs">{navContent}</div>
@@ -78,12 +78,12 @@ export const Layout: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-white px-4 py-3 lg:hidden">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-stone-200 bg-white px-4 py-3 lg:hidden">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-600 text-white">
               <Cpu className="h-4 w-4" />
             </div>
-            <span className="font-bold text-slate-900 text-sm">TechOps Hub</span>
+            <span className="font-bold text-stone-900 text-sm">TechOps Hub</span>
           </div>
           <button
             onClick={() => setMobileOpen((v) => !v)}

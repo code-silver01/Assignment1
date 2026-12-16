@@ -114,7 +114,7 @@ export const SubscriptionsListPage: React.FC = () => {
           </button>
           <Link
             to="/subscriptions/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 shadow-sm"
+            className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-orange-700 shadow-sm"
           >
             <Plus className="h-4 w-4" />
             Add Subscription
@@ -132,13 +132,13 @@ export const SubscriptionsListPage: React.FC = () => {
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && fetchSubscriptions()}
             placeholder="Search subscription or provider..."
-            className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+            className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
           />
         </div>
         <select
           value={categoryFilter}
           onChange={(e) => setCategoryFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
         >
           <option value="">All Categories</option>
           {SUBSCRIPTION_CATEGORIES.map((c) => (
@@ -150,7 +150,7 @@ export const SubscriptionsListPage: React.FC = () => {
         <select
           value={cycleFilter}
           onChange={(e) => setCycleFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
         >
           <option value="">All Billing Cycles</option>
           {BILLING_CYCLES.map((b) => (
@@ -163,7 +163,7 @@ export const SubscriptionsListPage: React.FC = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+            className="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
           >
             <option value="">All Statuses</option>
             {SUBSCRIPTION_STATUSES.map((s) => (
@@ -223,7 +223,7 @@ export const SubscriptionsListPage: React.FC = () => {
                       <td className="px-4 py-3">
                         <Link
                           to={`/subscriptions/${sub.id}`}
-                          className="font-medium text-slate-900 hover:text-indigo-600"
+                          className="font-medium text-slate-900 hover:text-orange-600"
                         >
                           {sub.subscription_name}
                         </Link>
@@ -278,7 +278,7 @@ export const SubscriptionsListPage: React.FC = () => {
                           <button
                             onClick={() => handleRenew(sub)}
                             disabled={renewingId === sub.id}
-                            className="inline-flex items-center gap-1 rounded-md bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-100 disabled:opacity-50"
+                            className="inline-flex items-center gap-1 rounded-md bg-orange-50 px-2.5 py-1 text-xs font-medium text-orange-700 hover:bg-orange-100 disabled:opacity-50"
                           >
                             <RefreshCw className="h-3 w-3" />
                             {renewingId === sub.id ? "Renewing..." : "Renew"}

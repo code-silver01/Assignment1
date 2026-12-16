@@ -119,7 +119,7 @@ export const EmployeesPage: React.FC = () => {
         </div>
         <button
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 self-start rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-indigo-700 shadow-sm"
+          className="inline-flex items-center gap-2 self-start rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-orange-700 shadow-sm"
         >
           <Plus className="h-4 w-4" />
           Add Employee
@@ -136,13 +136,13 @@ export const EmployeesPage: React.FC = () => {
             onChange={(e) => setSearch(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && fetchEmployees()}
             placeholder="Search by name, employee ID, or email..."
-            className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm focus:border-orange-500 focus:outline-none focus:ring-1 focus:ring-orange-500"
           />
         </div>
         <select
           value={departmentFilter}
           onChange={(e) => setDepartmentFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
         >
           <option value="">All Departments</option>
           {departments.map((d) => (
@@ -154,7 +154,7 @@ export const EmployeesPage: React.FC = () => {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+          className="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
         >
           <option value="">All Statuses</option>
           <option value="Active">Active</option>
@@ -209,7 +209,7 @@ export const EmployeesPage: React.FC = () => {
                     <td className="px-4 py-3 text-right">
                       <button
                         onClick={() => openEditModal(emp)}
-                        className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50"
+                        className="inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium text-orange-600 hover:bg-orange-50"
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         Edit
@@ -254,7 +254,7 @@ export const EmployeesPage: React.FC = () => {
                   value={form.employee_id}
                   onChange={(e) => setForm({ ...form, employee_id: e.target.value })}
                   placeholder="EMP-1008"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -267,7 +267,7 @@ export const EmployeesPage: React.FC = () => {
                   value={form.employee_name}
                   onChange={(e) => setForm({ ...form, employee_name: e.target.value })}
                   placeholder="Full Name"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
                 />
               </div>
               <div>
@@ -280,7 +280,7 @@ export const EmployeesPage: React.FC = () => {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="name@company.example"
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -294,7 +294,7 @@ export const EmployeesPage: React.FC = () => {
                     value={form.department}
                     onChange={(e) => setForm({ ...form, department: e.target.value })}
                     placeholder="Engineering"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-orange-500 focus:outline-none"
                   />
                 </div>
                 <div>
@@ -306,7 +306,7 @@ export const EmployeesPage: React.FC = () => {
                     onChange={(e) =>
                       setForm({ ...form, employment_status: e.target.value as EmploymentStatus })
                     }
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-indigo-500 focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:border-orange-500 focus:outline-none"
                   >
                     <option value="Active">Active</option>
                     <option value="Inactive">Inactive</option>
@@ -324,7 +324,7 @@ export const EmployeesPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
+                  className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-700 disabled:opacity-50"
                 >
                   {submitting ? "Saving..." : editing ? "Save Changes" : "Create Employee"}
                 </button>
