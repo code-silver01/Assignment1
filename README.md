@@ -32,13 +32,13 @@ An internal technology management platform built with **React + TypeScript**, **
 ### 4. Expense Calculation & Business Logic (INR / IST)
 - **Monthly Equivalent Cost**: Monthly = `cost`, Quarterly = `cost / 3`, Half-Yearly = `cost / 6`, Yearly = `cost / 12`.
 - **Annual Equivalent Cost**: Monthly = `cost × 12`, Quarterly = `cost × 4`, Half-Yearly = `cost × 2`, Yearly = `cost`.
-- Cancelled and Expired subscriptions are excluded from recurring expense totals.
+- Cancelled and Expired subscriptions are excluded from recurring expense calculations.
 - **License Utilization**: `(used_licenses / total_licenses) × 100`, highlighting subscriptions below **50%** utilization.
 - **Estimated Monthly Unused License Cost**: `Monthly Equivalent Cost × (Unused Licenses / Purchased Licenses)`.
 - All 30-day renewal and warranty expiry windows are evaluated in **Indian Standard Time (`Asia/Kolkata`)**.
 
 ### 5. Technology Management Dashboard
-- 12 live KPI summary cards backed by database queries.
+- 12 live KPI summary cards backed by PostgreSQL queries.
 - Interactive charts (Monthly Subscription Expenses by Category, IT Assets by Status, and Software License Utilization bars).
 - Upcoming Subscription Renewals (next 30 days) with quick one-click Renew, and Warranty Expiries (next 30 days, non-retired assets).
 
@@ -47,15 +47,14 @@ An internal technology management platform built with **React + TypeScript**, **
 - **CSV Export**: Export IT assets and software subscriptions directly from list pages.
 - **Swagger / OpenAPI Docs**: Available automatically at `/docs` and `/redoc`.
 - **Automated API & Unit Tests**: `pytest` suite in `/tests`.
-- **Docker & Docker Compose**: One-command setup for PostgreSQL, FastAPI, and React/Nginx.
 
 ---
 
 ## Technology Stack
 
 - **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, React Router, Recharts, Lucide Icons
-- **Backend**: Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2, Uvicorn
-- **Database**: PostgreSQL 16 (with `db/schema.sql` & `db/seed.sql`)
+- **Backend**: Python 3.12, FastAPI, SQLAlchemy 2.0, Pydantic v2, Uvicorn, Psycopg2
+- **Database**: PostgreSQL 15+ (with `db/schema.sql`, `db/seed.sql`, and `db/init_db.py`)
 - **Testing**: Pytest + FastAPI TestClient + HTTPX
 
 ---
@@ -73,11 +72,11 @@ Assignment1/
 │   │   ├── main.py
 │   │   ├── models.py
 │   │   └── schemas.py
-│   ├── Dockerfile
 │   └── requirements.txt
 ├── db/
 │   ├── schema.sql           # PostgreSQL DDL with constraints & indexes
-│   └── seed.sql             # Fictional sample data (7 employees, 12 assets, 10 subscriptions)
+│   ├── seed.sql             # Fictional sample data (7 employees, 12 assets, 10 subscriptions)
+│   └── init_db.py           # Python helper to apply schema.sql & seed.sql to PostgreSQL
 ├── frontend/
 │   ├── src/
 │   │   ├── api/             # Typed REST client
@@ -85,14 +84,12 @@ Assignment1/
 │   │   ├── pages/           # Dashboard, Employees, Assets, Subscriptions
 │   │   ├── types/
 │   │   └── utils/           # INR formatting, dates, CSV export
-│   ├── Dockerfile
 │   └── package.json
 ├── screenshots/             # UI screenshots
 ├── tests/
 │   └── test_api.py          # Unit & integration tests
 ├── .env.example
 ├── .gitignore
-├── docker-compose.yml
 └── README.md
 ```
 
@@ -100,45 +97,39 @@ Assignment1/
 
 ## Prerequisites
 
-- **Option A (Docker — Recommended)**: Docker & Docker Compose
-- **Option B (Local Manual Setup)**:
-  - Python 3.12+
-  - Node.js 20+ & npm
-  - PostgreSQL 15+
+- **PostgreSQL** 15 or higher
+- **Python** 3.12+
+- **Node.js** 20+ and **npm**
 
 ---
 
-## Quick Start with Docker Compose
+## Installation & Setup Instructions
 
-1. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-2. Start PostgreSQL (auto-initialized with `db/schema.sql` and `db/seed.sql`), Backend, and Frontend:
-   ```bash
-   docker compose up --build
-   ```
-3. Access the application:
-   - **Frontend UI**: http://localhost:3000
-   - **Backend API & Swagger Docs**: http://localhost:8000/docs
-
----
-
-## Manual Local Setup Instructions
-
-### 1. Database Creation & Sample Data (PostgreSQL)
-Create a PostgreSQL database and user matching `.env.example`, then run:
-```bash
-psql -U techops -d techops_db -f db/schema.sql
-psql -U techops -d techops_db -f db/seed.sql
-```
-
-### 2. Environment Variables
+### 1. Environment Variables
 Create `.env` in the project root from `.env.example`:
+```bash
+cp .env.example .env
+```
+Update `DATABASE_URL` with your PostgreSQL username, password, host, port, and database name:
 ```env
-DATABASE_URL=postgresql+psycopg2://techops:techops_password@localhost:5432/techops_db
+DATABASE_URL=postgresql+psycopg2://postgres:your_password@localhost:5432/techops_db
 CORS_ORIGINS=http://localhost:5173,http://localhost:3000
 VITE_API_BASE_URL=http://localhost:8000
+```
+
+### 2. PostgreSQL Database Creation & Sample Data
+Create the `techops_db` database in PostgreSQL (via `psql` or pgAdmin):
+```sql
+CREATE DATABASE techops_db;
+```
+Then apply the schema and seed data using either `psql`:
+```bash
+psql -U postgres -d techops_db -f db/schema.sql
+psql -U postgres -d techops_db -f db/seed.sql
+```
+Or using the included Python initializer (after installing backend dependencies):
+```bash
+python db/init_db.py
 ```
 
 ### 3. Backend Setup
@@ -149,6 +140,8 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
+- **API Base URL**: http://localhost:8000
+- **Swagger Docs**: http://localhost:8000/docs
 
 ### 4. Frontend Setup
 ```bash
