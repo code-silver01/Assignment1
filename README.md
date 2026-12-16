@@ -1,5 +1,8 @@
 # TechOps Hub — Internal Technology Management Platform
 
+- **Live Application**: https://techops-web.onrender.com/
+- **GitHub Repository**: https://github.com/code-silver01/Assignment1
+
 An internal technology management platform built with **React + TypeScript**, **FastAPI (Python)**, and **PostgreSQL** to manage employees, company-owned IT assets, asset assignments, and recurring software/cloud subscriptions in Indian Rupees (INR) with Indian Standard Time (IST) date calculations.
 
 ---
@@ -226,3 +229,11 @@ UI screenshots demonstrating the mandatory pages with the Warm Stone & Terracott
 
 ### Software Subscription Detail Page
 ![Software Subscription Detail Page](screenshots/05-subscription-detail.png)
+
+---
+
+## Known Limitations
+
+- **Auto-Renewal Flag**: `auto_renewal` is an informational setting stored in the database; no external payment gateway or automated billing integration is included.
+- **Authentication**: Single-organization internal tool without user login/RBAC (listed as optional bonus features).
+- **Render Free Tier Cold Start**: On the hosted Render free tier, the backend web service spins down after 15 minutes of inactivity, so the first request after idle may take 30–50 seconds.
